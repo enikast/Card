@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F5F5F7" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>ENIKAST · Castellana Nicola — Artista</title>
+  <meta name="description" content="ENIKAST (Castellana Nicola) · Artista. Oltre la forma, resta solo l'urgenza di sentire. Non dipingo ciò che vedo, ma ciò che non posso trattenere." />
+  <style>
+    :root {
+      --bg: #F5F5F7;
+      --surface: rgba(255, 255, 255, 0.84);
+      --surface-solid: #FFFFFF;
+      --surface-subtle: rgba(245, 245, 247, 0.85);
+      --text-primary: #1D1D1F;
+      --text-secondary: #6E6E73;
+      --text-tertiary: #86868B;
+      --border: rgba(0, 0, 0, 0.06);
+      --border-strong: rgba(0, 0, 0, 0.1);
+      --accent: #1D1D1F;
+      --accent-hover: #333336;
+      --shadow-card: 0 24px 60px rgba(0, 0, 0, 0.06), 0 4px 16px rgba(0, 0, 0, 0.03);
+      --shadow-soft: 0 4px 14px rgba(0, 0, 0, 0.05);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+      --transition: 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(255, 255, 255, 0.95) 0%, transparent 50%),
+        radial-gradient(circle at 85% 90%, rgba(226, 228, 234, 0.7) 0%, transparent 55%);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 410px;
+      background: var(--surface);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: var(--shadow-card);
+      border-radius: var(--radius-xl);
+      padding: 28px 24px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: rgba(118, 118, 128, 0.1);
+      padding: 3px;
+      border-radius: 12px;
+      margin-bottom: 26px;
+      position: relative;
+    }
+
+    .segmented button {
+      appearance: none;
+      border: none;
+      background: transparent;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text-secondary);
+      border-radius: 9px;
+      cursor: pointer;
+      transition: var(--transition);
+      z-index: 1;
+    }
+
+    .segmented button.active {
+      background: var(--surface-solid);
+      color: var(--text-primary);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+
+    .view {
+      display: none;
+      animation: fadeSlide 0.3s ease;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .identity {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .monogram {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 16px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #FFFFFF 0%, #ECEEF2 100%);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow:
+        0 10px 24px rgba(0, 0, 0, 0.06),
+        inset 0 1px 1px rgba(255, 255, 255, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .monogram svg {
+      width: 34px;
+      height: 34px;
+    }
+
+    .brand-name {
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--text-primary);
+      margin-bottom: 5px;
+      padding-left: 0.14em;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      letter-spacing: 0.01em;
+    }
+
+    .art-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 18px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .art-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      margin-bottom: 10px;
+    }
+
+    .art-quote {
+      font-size: 15px;
+      line-height: 1.58;
+      font-weight: 400;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+      margin-bottom: 16px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .tag {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+    }
+
+    .btn-primary {
+      width: 100%;
+      appearance: none;
+      border: none;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      padding: 15px 20px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      transition: var(--transition);
+      box-shadow: 0 8px 20px rgba(29, 29, 31, 0.14);
+      margin-bottom: 14px;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.985);
+    }
+
+    .actions-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .action-btn {
+      text-decoration: none;
+      appearance: none;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px 6px 11px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .action-btn:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .action-btn:active {
+      transform: scale(0.97);
+    }
+
+    .action-btn svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--text-primary);
+      fill: none;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .action-btn span {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .btn-secondary {
+      width: 100%;
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--text-primary);
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: var(--transition);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-strong);
+      background: #FAFAFC;
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.985);
+    }
+
+    .qr-header {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .qr-header h2 {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 4px;
+    }
+
+    .qr-header p {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .qr-pills {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .qr-pill {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .qr-pill.active {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+
+    .qr-frame {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 16px;
+    }
+
+    #qrCanvas {
+      width: 216px;
+      height: 216px;
+      display: block;
+      image-rendering: pixelated;
+    }
+
+    .qr-caption {
+      margin-top: 14px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      color: var(--text-tertiary);
+    }
+
+    .footer-contact {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-tertiary);
+    }
+
+    .footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .footer-contact a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .footer-dot {
+      opacity: 0.45;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(29, 29, 31, 0.92);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      backdrop-filter: blur(12px);
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <nav class="segmented" role="tablist" aria-label="Sezioni biglietto">
+      <button id="tab-profile" class="active" role="tab" aria-selected="true" onclick="switchView('profile')">Profilo</button>
+      <button id="tab-qr" role="tab" aria-selected="false" onclick="switchView('qr')">QR Code</button>
+    </nav>
+
+    <section id="view-profile" class="view active" role="tabpanel">
+      <header class="identity">
+        <div class="monogram" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M11 9H29M11 20H25M11 31H29M11 9V31" stroke="#1D1D1F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h1 class="brand-name">ENIKAST</h1>
+        <p class="subtitle">Castellana Nicola · Artista</p>
+      </header>
+
+      <div class="art-box">
+        <div class="art-label">La mia arte</div>
+        <p class="art-quote">“Oltre la forma, resta solo l'urgenza di sentire. Non dipingo ciò che vedo, ma ciò che non posso trattenere”</p>
+        <div class="tags">
+          <span class="tag">Prospettiva</span>
+          <span class="tag">Mente Umana</span>
+          <span class="tag">Simbolico</span>
+        </div>
+      </div>
+
+      <button class="btn-primary" onclick="downloadVCard()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+          <circle cx="8.5" cy="7" r="4"></circle>
+          <line x1="20" y1="8" x2="20" y2="14"></line>
+          <line x1="23" y1="11" x2="17" y2="11"></line>
+        </svg>
+        Salva in rubrica
+      </button>
+
+      <div class="actions-grid">
+        <a class="action-btn" href="tel:+393934326604" aria-label="Chiama">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>Chiama</span>
+        </a>
+
+        <a class="action-btn" href="https://wa.me/393934326604" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          <span>WhatsApp</span>
+        </a>
+
+        <a class="action-btn" href="mailto:enikast75@gmail.com" aria-label="Email">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span>Email</span>
+        </a>
+
+        <a class="action-btn" href="https://www.instagram.com/enikast?fqnt=emJoZTJtb2d1bjds" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          <span>Instagram</span>
+        </a>
+      </div>
+
+      <button class="btn-secondary" onclick="shareCard()" aria-label="Condividi biglietto">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+        </svg>
+        Condividi biglietto
+      </button>
+
+      <footer class="footer-contact">
+        <div class="footer-row">
+          <a href="tel:+393934326604">+39 393 432 6604</a>
+          <span class="footer-dot">·</span>
+          <a href="https://www.instagram.com/enikast?fqnt=emJoZTJtb2d1bjds" target="_blank" rel="noopener noreferrer">@enikast</a>
+        </div>
+        <a href="mailto:enikast75@gmail.com">enikast75@gmail.com</a>
+      </footer>
+    </section>
+
+    <section id="view-qr" class="view" role="tabpanel">
+      <div class="qr-header">
+        <h2>Condividi dal vivo</h2>
+        <p>Inquadra con la fotocamera, senza alcuna app</p>
+      </div>
+
+      <div class="qr-pills">
+        <button class="qr-pill active" data-mode="vcard" onclick="setQRMode('vcard')">Rubrica (vCard)</button>
+        <button class="qr-pill" data-mode="instagram" onclick="setQRMode('instagram')">Instagram</button>
+        <button class="qr-pill" data-mode="page" onclick="setQRMode('page')">Questa Pagina</button>
+      </div>
+
+      <div class="qr-frame">
+        <canvas id="qrCanvas" width="432" height="432"></canvas>
+        <div class="qr-caption">ENIKAST · ARTISTA</div>
+      </div>
+
+      <button class="btn-secondary" onclick="downloadQR()">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        Scarica PNG
+      </button>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // Generatore QR Code integrato (ISO/IEC 18004, Byte UTF-8, EC Level M, Versioni 1-20)
+    // Funziona al 100% anche offline senza librerie esterne
+    const OfflineQR = (function () {
+      const BYTE_CAP_M = [
+        0, 14, 26, 42, 62, 84, 106, 122, 152, 180, 213,
+        251, 287, 331, 362, 412, 450, 504, 560, 624, 666
+      ];
+      const EC_M_BLOCKS = [
+        null,
+        [10, 1, 16, 0, 0], [16, 1, 28, 0, 0], [26, 1, 44, 0, 0], [18, 2, 32, 0, 0],
+        [24, 2, 43, 0, 0], [16, 4, 27, 0, 0], [18, 4, 31, 0, 0], [22, 2, 38, 2, 39],
+        [22, 3, 36, 2, 37], [26, 4, 43, 1, 44], [30, 1, 50, 4, 51], [22, 6, 36, 2, 37],
+        [22, 8, 37, 1, 38], [24, 4, 40, 5, 41], [24, 5, 41, 5, 42], [28, 7, 45, 3, 46],
+        [28, 10, 46, 1, 47], [26, 9, 43, 4, 44], [26, 3, 44, 11, 45], [26, 3, 41, 13, 42]
+      ];
+      const ALIGN_POS = [
+        [], [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34],
+        [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50], [6, 30, 54],
+        [6, 32, 58], [6, 34, 62], [6, 26, 46, 66], [6, 26, 48, 70],
+        [6, 26, 50, 74], [6, 30, 54, 78], [6, 30, 56, 82], [6, 30, 58, 86], [6, 34, 62, 90]
+      ];
+
+      const GF_EXP = new Uint8Array(512);
+      const GF_LOG = new Uint8Array(256);
+      let x = 1;
+      for (let i = 0; i < 255; i++) {
+        GF_EXP[i] = x;
+        GF_LOG[x] = i;
+        x <<= 1;
+        if (x & 0x100) x ^= 0x11d;
+      }
+      for (let i = 255; i < 512; i++) GF_EXP[i] = GF_EXP[i - 255];
+
+      function gfMul(a, b) {
+        return a === 0 || b === 0 ? 0 : GF_EXP[GF_LOG[a] + GF_LOG[b]];
+      }
+
+      function rsGenPoly(deg) {
+        let poly = [1];
+        for (let i = 0; i < deg; i++) {
+          const nxt = new Array(poly.length + 1).fill(0);
+          const factor = GF_EXP[i];
+          for (let j = 0; j < poly.length; j++) {
+            nxt[j] ^= poly[j];
+            nxt[j + 1] ^= gfMul(poly[j], factor);
+          }
+          poly = nxt;
+        }
+        return poly;
+      }
+
+      function rsEncode(data, ecLen) {
+        const gen = rsGenPoly(ecLen);
+        const rem = data.concat(new Array(ecLen).fill(0));
+        for (let i = 0; i < data.length; i++) {
+          const coef = rem[i];
+          if (coef !== 0) {
+            for (let j = 1; j < gen.length; j++) {
+              rem[i + j] ^= gfMul(gen[j], coef);
+            }
+          }
+        }
+        return rem.slice(data.length);
+      }
+
+      function getFormatBits(mask) {
+        const data = mask; // EC Level M = 00 -> (0 << 3) | mask
+        let rem = data << 10;
+        const gen = 0b10100110111;
+        for (let i = 4; i >= 0; i--) {
+          if ((rem >> (i + 10)) & 1) rem ^= gen << i;
+        }
+        return ((data << 10) | rem) ^ 0b101010000010010;
+      }
+
+      function getVersionBits(ver) {
+        let rem = ver << 12;
+        const gen = 0b1111100100101;
+        for (let i = 5; i >= 0; i--) {
+          if ((rem >> (i + 12)) & 1) rem ^= gen << i;
+        }
+        return (ver << 12) | rem;
+      }
+
+      function utf8Bytes(str) {
+        if (typeof TextEncoder !== "undefined") {
+          return Array.from(new TextEncoder().encode(str));
+        }
+        const encoded = unescape(encodeURIComponent(str));
+        const arr = [];
+        for (let i = 0; i < encoded.length; i++) arr.push(encoded.charCodeAt(i));
+        return arr;
+      }
+
+      function generateMatrix(text) {
+        const raw = utf8Bytes(text);
+        const nBytes = raw.length;
+        let ver = 0;
+        for (let v = 1; v <= 20; v++) {
+          if (nBytes <= BYTE_CAP_M[v]) {
+            ver = v;
+            break;
+          }
+        }
+        if (!ver) throw new Error("Contenuto troppo lungo per il QR Code");
+
+        const [ecCw, g1B, g1D, g2B, g2D] = EC_M_BLOCKS[ver];
+        const totalDataCw = g1B * g1D + g2B * g2D;
+
+        const bits = [];
+        function pushBits(val, len) {
+          for (let b = len - 1; b >= 0; b--) bits.push((val >> b) & 1);
+        }
+
+        pushBits(0b0100, 4);
+        pushBits(nBytes, ver <= 9 ? 8 : 16);
+        for (let i = 0; i < raw.length; i++) pushBits(raw[i], 8);
+
+        const termLen = Math.min(4, totalDataCw * 8 - bits.length);
+        pushBits(0, termLen);
+        while (bits.length % 8 !== 0) bits.push(0);
+
+        const dataCws = [];
+        for (let i = 0; i < bits.length; i += 8) {
+          let val = 0;
+          for (let b = 0; b < 8; b++) val = (val << 1) | bits[i + b];
+          dataCws.push(val);
+        }
+
+        const padBytes = [0xec, 0x11];
+        let pIdx = 0;
+        while (dataCws.length < totalDataCw) {
+          dataCws.push(padBytes[pIdx % 2]);
+          pIdx++;
+        }
+
+        const blocksData = [];
+        const blocksEc = [];
+        let offset = 0;
+        for (let b = 0; b < g1B; b++) {
+          const blk = dataCws.slice(offset, offset + g1D);
+          offset += g1D;
+          blocksData.push(blk);
+          blocksEc.push(rsEncode(blk, ecCw));
+        }
+        for (let b = 0; b < g2B; b++) {
+          const blk = dataCws.slice(offset, offset + g2D);
+          offset += g2D;
+          blocksData.push(blk);
+          blocksEc.push(rsEncode(blk, ecCw));
+        }
+
+        const finalCws = [];
+        const maxD = Math.max(g1D, g2D);
+        for (let i = 0; i < maxD; i++) {
+          for (let b = 0; b < blocksData.length; b++) {
+            if (i < blocksData[b].length) finalCws.push(blocksData[b][i]);
+          }
+        }
+        for (let i = 0; i < ecCw; i++) {
+          for (let b = 0; b < blocksEc.length; b++) {
+            finalCws.push(blocksEc[b][i]);
+          }
+        }
+
+        const finalBits = [];
+        for (let i = 0; i < finalCws.length; i++) {
+          for (let b = 7; b >= 0; b--) finalBits.push((finalCws[i] >> b) & 1);
+        }
+
+        const size = ver * 4 + 17;
+        const modules = Array.from({ length: size }, () => new Uint8Array(size));
+        const isFunc = Array.from({ length: size }, () => new Uint8Array(size));
+
+        function setFunc(r, c, dark) {
+          modules[r][c] = dark ? 1 : 0;
+          isFunc[r][c] = 1;
+        }
+
+        function drawFinder(r, c) {
+          for (let dr = -1; dr <= 7; dr++) {
+            for (let dc = -1; dc <= 7; dc++) {
+              const rr = r + dr;
+              const cc = c + dc;
+              if (rr >= 0 && rr < size && cc >= 0 && cc < size) {
+                const dark =
+                  dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6 &&
+                  (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
+                setFunc(rr, cc, dark);
+              }
+            }
+          }
+        }
+
+        drawFinder(0, 0);
+        drawFinder(0, size - 7);
+        drawFinder(size - 7, 0);
+
+        const apos = ALIGN_POS[ver];
+        for (let i = 0; i < apos.length; i++) {
+          for (let j = 0; j < apos.length; j++) {
+            const r = apos[i];
+            const c = apos[j];
+            if (isFunc[r][c]) continue;
+            for (let dr = -2; dr <= 2; dr++) {
+              for (let dc = -2; dc <= 2; dc++) {
+                setFunc(r + dr, c + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);
+              }
+            }
+          }
+        }
+
+        for (let i = 8; i < size - 8; i++) {
+          setFunc(6, i, i % 2 === 0);
+          setFunc(i, 6, i % 2 === 0);
+        }
+
+        for (let i = 0; i < 9; i++) {
+          if (i !== 6) {
+            isFunc[8][i] = 1;
+            isFunc[i][8] = 1;
+          }
+        }
+        for (let i = 0; i < 8; i++) {
+          isFunc[8][size - 1 - i] = 1;
+          isFunc[size - 1 - i][8] = 1;
+        }
+        setFunc(size - 8, 8, 1);
+
+        if (ver >= 7) {
+          const vbits = getVersionBits(ver);
+          for (let i = 0; i < 18; i++) {
+            const bit = (vbits >> i) & 1;
+            const r = Math.floor(i / 3);
+            const c = size - 11 + (i % 3);
+            setFunc(r, c, bit);
+            setFunc(c, r, bit);
+          }
+        }
+
+        let bitIdx = 0;
+        let upward = true;
+        for (let right = size - 1; right > 0; right -= 2) {
+          if (right === 6) right = 5;
+          for (let step = 0; step < size; step++) {
+            const r = upward ? size - 1 - step : step;
+            for (let dc = 0; dc >= -1; dc--) {
+              const c = right + dc;
+              if (!isFunc[r][c]) {
+                modules[r][c] = bitIdx < finalBits.length ? finalBits[bitIdx] : 0;
+                bitIdx++;
+              }
+            }
+          }
+          upward = !upward;
+        }
+
+        function maskCond(m, r, c) {
+          switch (m) {
+            case 0: return (r + c) % 2 === 0;
+            case 1: return r % 2 === 0;
+            case 2: return c % 3 === 0;
+            case 3: return (r + c) % 3 === 0;
+            case 4: return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
+            case 5: return ((r * c) % 2 + (r * c) % 3) === 0;
+            case 6: return (((r * c) % 2 + (r * c) % 3) % 2) === 0;
+            default: return (((r + c) % 2 + (r * c) % 3) % 2) === 0;
+          }
+        }
+
+        const coordsTL = [
+          [8, 0], [8, 1], [8, 2], [8, 3], [8, 4], [8, 5], [8, 7], [8, 8],
+          [7, 8], [5, 8], [4, 8], [3, 8], [2, 8], [1, 8], [0, 8]
+        ];
+        const coordsSplit = [
+          [size - 1, 8], [size - 2, 8], [size - 3, 8], [size - 4, 8],
+          [size - 5, 8], [size - 6, 8], [size - 7, 8],
+          [8, size - 8], [8, size - 7], [8, size - 6], [8, size - 5],
+          [8, size - 4], [8, size - 3], [8, size - 2], [8, size - 1]
+        ];
+
+        function applyFormat(mat, mask) {
+          const fbits = getFormatBits(mask);
+          for (let i = 0; i < 15; i++) {
+            const bit = (fbits >> (14 - i)) & 1;
+            mat[coordsTL[i][0]][coordsTL[i][1]] = bit;
+            mat[coordsSplit[i][0]][coordsSplit[i][1]] = bit;
+          }
+          mat[size - 8][8] = 1;
+        }
+
+        function penalty(mat) {
+          let score = 0;
+          for (let r = 0; r < size; r++) {
+            let run = 1;
+            for (let c = 1; c < size; c++) {
+              if (mat[r][c] === mat[r][c - 1]) {
+                run++;
+                if (run === 5) score += 3;
+                else if (run > 5) score += 1;
+              } else {
+                run = 1;
+              }
+            }
+          }
+          for (let c = 0; c < size; c++) {
+            let run = 1;
+            for (let r = 1; r < size; r++) {
+              if (mat[r][c] === mat[r - 1][c]) {
+                run++;
+                if (run === 5) score += 3;
+                else if (run > 5) score += 1;
+              } else {
+                run = 1;
+              }
+            }
+          }
+          for (let r = 0; r < size - 1; r++) {
+            for (let c = 0; c < size - 1; c++) {
+              const v = mat[r][c];
+              if (v === mat[r][c + 1] && v === mat[r + 1][c] && v === mat[r + 1][c + 1]) {
+                score += 3;
+              }
+            }
+          }
+          let dark = 0;
+          for (let r = 0; r < size; r++) {
+            for (let c = 0; c < size; c++) dark += mat[r][c];
+          }
+          const pct = Math.floor((dark * 100) / (size * size));
+          score += Math.floor(Math.abs(pct - 50) / 5) * 10;
+          return score;
+        }
+
+        let bestMat = null;
+        let bestScore = Infinity;
+        for (let m = 0; m < 8; m++) {
+          const cand = modules.map(row => new Uint8Array(row));
+          for (let r = 0; r < size; r++) {
+            for (let c = 0; c < size; c++) {
+              if (!isFunc[r][c] && maskCond(m, r, c)) cand[r][c] ^= 1;
+            }
+          }
+          applyFormat(cand, m);
+          const sc = penalty(cand);
+          if (sc < bestScore) {
+            bestScore = sc;
+            bestMat = cand;
+          }
+        }
+        return bestMat;
+      }
+
+      function drawToCanvas(canvas, text, targetPx, darkColor, lightColor) {
+        const mat = generateMatrix(text);
+        const count = mat.length;
+        const quiet = 3;
+        const totalModules = count + quiet * 2;
+        const scale = Math.max(2, Math.floor(targetPx / totalModules));
+        const finalPx = totalModules * scale;
+
+        canvas.width = finalPx;
+        canvas.height = finalPx;
+        const ctx = canvas.getContext("2d");
+        ctx.imageSmoothingEnabled = false;
+
+        ctx.fillStyle = lightColor || "#FFFFFF";
+        ctx.fillRect(0, 0, finalPx, finalPx);
+
+        ctx.fillStyle = darkColor || "#1D1D1F";
+        for (let r = 0; r < count; r++) {
+          for (let c = 0; c < count; c++) {
+            if (mat[r][c]) {
+              ctx.fillRect((c + quiet) * scale, (r + quiet) * scale, scale, scale);
+            }
+          }
+        }
+      }
+
+      return { drawToCanvas };
+    })();
+
+    const INSTAGRAM_URL = "https://www.instagram.com/enikast?fqnt=emJoZTJtb2d1bjds";
+    const EMAIL = "enikast75@gmail.com";
+    const PHONE = "+393934326604";
+    const QUOTE = "Oltre la forma, resta solo l'urgenza di sentire. Non dipingo ciò che vedo, ma ciò che non posso trattenere";
+    let currentQRMode = "vcard";
+
+    function buildVCard() {
+      return [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        "N:Castellana;Nicola;;;",
+        "FN:Castellana Nicola (ENIKAST)",
+        "NICKNAME:ENIKAST",
+        "ORG:ENIKAST",
+        "TITLE:Artista",
+        "TEL;TYPE=CELL:" + PHONE,
+        "EMAIL;TYPE=INTERNET:" + EMAIL,
+        "URL:" + INSTAGRAM_URL,
+        "NOTE:" + QUOTE,
+        "END:VCARD"
+      ].join("\r\n");
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
+    }
+
+    function switchView(view) {
+      document.getElementById("view-profile").classList.toggle("active", view === "profile");
+      document.getElementById("view-qr").classList.toggle("active", view === "qr");
+      document.getElementById("tab-profile").classList.toggle("active", view === "profile");
+      document.getElementById("tab-qr").classList.toggle("active", view === "qr");
+      document.getElementById("tab-profile").setAttribute("aria-selected", view === "profile");
+      document.getElementById("tab-qr").setAttribute("aria-selected", view === "qr");
+      if (view === "qr") {
+        renderQR();
+      }
+    }
+
+    function downloadVCard() {
+      const vcard = buildVCard();
+      const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "ENIKAST_Castellana_Nicola.vcf";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast("Contatto pronto per la rubrica");
+    }
+
+    async function shareCard() {
+      const shareUrl = window.location.href.startsWith("http") ? window.location.href : INSTAGRAM_URL;
+      const shareData = {
+        title: "ENIKAST · Castellana Nicola — Artista",
+        text: "Biglietto da visita digitale di ENIKAST (Castellana Nicola)",
+        url: shareUrl
+      };
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+          return;
+        } catch (err) {
+          if (err.name === "AbortError") return;
+        }
+      }
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        showToast("Link copiato negli appunti");
+      } catch {
+        showToast("Condividi il link dalla barra del browser");
+      }
+    }
+
+    function getQRPayload(mode) {
+      if (mode === "instagram") return INSTAGRAM_URL;
+      if (mode === "page") return window.location.href.startsWith("http") ? window.location.href : INSTAGRAM_URL;
+      return buildVCard();
+    }
+
+    function setQRMode(mode) {
+      currentQRMode = mode;
+      document.querySelectorAll(".qr-pill").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.mode === mode);
+      });
+      renderQR();
+    }
+
+    function renderQR() {
+      const canvas = document.getElementById("qrCanvas");
+      try {
+        OfflineQR.drawToCanvas(canvas, getQRPayload(currentQRMode), 440, "#1D1D1F", "#FFFFFF");
+      } catch (err) {
+        showToast("Errore nella generazione del QR Code");
+      }
+    }
+
+    function downloadQR() {
+      try {
+        const qrTemp = document.createElement("canvas");
+        OfflineQR.drawToCanvas(qrTemp, getQRPayload(currentQRMode), 780, "#1D1D1F", "#FFFFFF");
+
+        const exportCanvas = document.createElement("canvas");
+        exportCanvas.width = 1000;
+        exportCanvas.height = 1180;
+        const ctx = exportCanvas.getContext("2d");
+
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
+
+        const qrSize = 760;
+        const qrX = (1000 - qrSize) / 2;
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(qrTemp, qrX, 120, qrSize, qrSize);
+
+        ctx.fillStyle = "#1D1D1F";
+        ctx.font = "600 34px -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("ENIKAST · ARTISTA", 500, 990);
+
+        const labels = {
+          vcard: "SALVA IN RUBRICA",
+          instagram: "INSTAGRAM @ENIKAST",
+          page: "BIGLIETTO DIGITALE"
+        };
+        ctx.fillStyle = "#86868B";
+        ctx.font = "500 22px -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif";
+        ctx.fillText(labels[currentQRMode] || "", 500, 1040);
+
+        const link = document.createElement("a");
+        link.download = "ENIKAST_QR_" + currentQRMode + ".png";
+        link.href = exportCanvas.toDataURL("image/png");
+        link.click();
+        showToast("QR Code PNG scaricato");
+      } catch (err) {
+        showToast("Impossibile esportare il QR Code");
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", renderQR);
+  </script>
+</body>
+</html>
